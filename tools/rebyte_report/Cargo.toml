@@ -1,0 +1,26 @@
+[package]
+name = "rebyte_report"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Standalone repository status SVG generator (`rebyte-report`) for `documentation/status/status-*.svg`."
+
+[package.metadata.boundary]
+role = "repo-tool"
+
+[[bin]]
+name = "rebyte-report"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true, features = ["derive"] }
+rebyte_core = { workspace = true }
+rebyte_storage = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

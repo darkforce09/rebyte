@@ -1,0 +1,27 @@
+[package]
+name = "rebyte_core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Shared workspace/worktree paths, pins, unit files, database access, size bands, number/hex helpers, safe process-group kill, daemon IPC, job context, and UI data."
+
+[package.metadata.boundary]
+role = "core"
+
+[dependencies]
+chrono = { workspace = true }
+postcard = { workspace = true }
+rebyte_storage = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "signal"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

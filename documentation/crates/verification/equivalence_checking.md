@@ -1,0 +1,14 @@
+# Verification and Equivalence Checking
+
+**Status:** live
+
+Verification spans `engines/{msvc,binary,emulator}/` and `systems/{verify,library_match,row_split}/` inside [rebyte](/crates/rebyte/README.md).
+
+## Pipeline Stages
+
+1. **Compile and compare (`systems/verify/unit_check/`, `engines/binary/byte_compare/`):** Compiles a unit `.cpp` cleanly through `engines/msvc/` with `/Z7` embedded debug info, extracts the target symbol from the COFF object, normalizes relocations against the pinned `arma3_x64.exe` image, and marks exact byte matches as `identical`.
+2. **Synthetic linking and CodeView extraction (`engines/binary/{recomp_link,call_sites}/`):** Places COFF sections into deterministic scratch memory (`SCRATCH`, `FAKE`), extracts CodeView `.debug$S` / `.debug$T` direct and indirect call signatures, and resolves virtual-table / global symbols via `VftableLookup` (backed by `engines/ghidra_data/vtable_index.rs`).
+3. **Differential emulation (`engines/emulator/`, `systems/verify/emulation_check/`):** Runs the game's instructions and our compiled object side by side inside Unicorn x86_64 across up to 5,000 seeded runs with lazy arena pages, deterministic external call stubs, and floating-point / register / memory comparison. Any difference produces a rich `Divergence` trace (`emulation_check/divergence/`).
+4. **Coverage-guided seeding (`systems/verify/coverage_search/`):** When standard runs agree yet leave reachable basic blocks unexecuted, CFG-guided mutation steers entry registers, stack arguments, memory reads, and stub returns toward frontier branches. A last stage (`last_stage.rs`) starts only when those stages have ended and runs on an allowance of its own, so it can only add reach: it gives every open branch a share of the solver's overrides and tries inputs the stages before it do not make (a callee that fills a local object or changes a field the function reads again, values solved through a chain of `sub`, signed 32-bit extremes). `REBYTE_EXPLAIN_UNREACHED=1` prints, for each branch left with an unreached side, what the jump depends on.
+5. **Waivers and selftest (`systems/verify/{waiver,selftest}/`):** Truly unreachable basic blocks (for instance static-local guard paths) remain `review` until human inspection signs their instruction addresses as a `waiver.sign` operation via `rebyte waive sign`. Changes to checker files recompute `checker_digest()` to invalidate stale verdict cache entries automatically, and `rebyte verify --selftest` checks that every planted bug planted as a `bug.add` operation in the log is rejected.
+6. **Library matching and row splitting (`systems/{library_match,row_split}/`):** Matches CRT `.lib` members or compiled vendor sources into `library`, and splits exported jump-target blocks whose byte span runs past the following row (`rebyte split`).

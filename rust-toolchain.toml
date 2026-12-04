@@ -1,0 +1,5 @@
+[toolchain]
+# Single pinned toolchain for the whole workspace on Linux and Windows.
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

@@ -1,0 +1,7 @@
+LIBRARY c2
+EXPORTS
+    DllGetObjHandler=proxy_DllGetObjHandler         @1
+    AbortCompilerPass=proxy_AbortCompilerPass       @2
+    CloseTypeServerPDB=proxy_CloseTypeServerPDB     @3
+    InvokeCompilerPass=proxy_InvokeCompilerPass     @4
+    InvokeCompilerPassW=proxy_InvokeCompilerPassW   @5

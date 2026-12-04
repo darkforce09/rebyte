@@ -1,0 +1,21 @@
+LIBRARY kernel32
+EXPORTS
+    CloseHandle
+    CreateFileA
+    DeleteCriticalSection
+    DisableThreadLibraryCalls
+    EnterCriticalSection
+    FlushFileBuffers
+    FlushInstructionCache
+    GetCurrentProcess
+    GetCurrentThreadId
+    GetEnvironmentVariableA
+    GetModuleHandleA
+    InitializeCriticalSection
+    LeaveCriticalSection
+    ReadFile
+    VirtualAlloc
+    VirtualFree
+    VirtualProtect
+    VirtualQuery
+    WriteFile

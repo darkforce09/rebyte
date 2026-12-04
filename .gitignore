@@ -1,0 +1,19 @@
+# Self-contained Rebyte installation and machine-local runtime state.
+/.rebyte/
+# Contributor and agent development scratch.
+/.workstation/
+# Linked git worktrees.
+/.worktrees/*
+!/.worktrees/README.md
+# Cargo workspace build output.
+/target/
+# Local agent settings and worktrees.
+/.claude/
+# Bytecode and object artifacts.
+__pycache__/
+*.obj
+*.pyc
+# Editor settings stay per machine.
+/.vscode/settings.json
+# Strata app per-project state (cache, logs, plugins).
+/.strata/

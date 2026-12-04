@@ -1,0 +1,27 @@
+[package]
+name = "rebyte_peer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Peer-to-peer sync of the operation log over iroh, and the relay server that runs inside `rebyte`."
+
+[package.metadata.boundary]
+role = "net"
+
+[dependencies]
+iroh = { workspace = true }
+iroh-relay = { workspace = true }
+postcard = { workspace = true }
+rebyte_storage = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time", "signal"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

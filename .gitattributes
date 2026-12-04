@@ -1,0 +1,9 @@
+# Keep text files normalized to LF across Linux and Windows checkouts.
+* text=auto eol=lf
+
+*.png binary
+*.exe binary
+*.dll binary
+*.obj binary
+*.lib binary
+*.pdb binary

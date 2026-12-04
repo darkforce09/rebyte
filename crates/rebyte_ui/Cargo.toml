@@ -1,0 +1,25 @@
+[package]
+name = "rebyte_ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Native Iced live progress dashboard library linked into `rebyte` behind the default `ui` feature."
+
+[package.metadata.boundary]
+role = "ui"
+
+[dependencies]
+chrono = { workspace = true }
+futures = { workspace = true }
+iced = { workspace = true, features = ["tokio"] }
+rebyte_core = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync"] }
+
+[dev-dependencies]
+rebyte_storage = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

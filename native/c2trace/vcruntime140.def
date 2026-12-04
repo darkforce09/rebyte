@@ -1,0 +1,6 @@
+LIBRARY vcruntime140
+EXPORTS
+    __C_specific_handler
+    memcpy
+    memmove
+    memset

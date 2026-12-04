@@ -1,0 +1,7 @@
+LIBRARY c2_real
+EXPORTS
+    DllGetObjHandler    @1
+    AbortCompilerPass   @2
+    CloseTypeServerPDB  @3
+    InvokeCompilerPass  @4
+    InvokeCompilerPassW @5

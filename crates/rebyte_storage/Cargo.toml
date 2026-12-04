@@ -1,0 +1,27 @@
+[package]
+name = "rebyte_storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "SQLite runtime storage (`rebyte.db`, read-only `ghidra.db`), single-writer thread handle, scoped component handles, and signed operation log."
+
+[package.metadata.boundary]
+role = "storage"
+
+[dependencies]
+ed25519-dalek = { workspace = true }
+getrandom = { workspace = true }
+postcard = { workspace = true }
+rusqlite = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

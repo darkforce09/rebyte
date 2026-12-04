@@ -1,0 +1,69 @@
+# The a3-cpp workspace: SQLite storage & signed oplog (`rebyte_storage`), shared ECS resources/domain/IPC
+# (`rebyte_core`), peer-to-peer sync (`rebyte_peer`), native Iced dashboard (`rebyte_ui`), unified engine &
+# CLI (`rebyte`), status SVG generator (`tools/rebyte_report`), and repository governance (`tools/xtask`).
+[workspace]
+resolver = "3"
+members = [
+    "crates/*",
+    "tools/*",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "UNLICENSED"
+publish = false
+
+# Every reusable workspace crate and every external dependency declared across members, sorted by name.
+[workspace.dependencies]
+capstone = "0.14"
+chrono = "0.4"
+clap = "4"
+ed25519-dalek = "3.0.0"
+futures = "0.3"
+getrandom = "0.4.3"
+iced = "0.14.0"
+iced-x86 = { version = "1.22.0", default-features = false, features = ["std", "decoder", "instr_info", "no_evex", "no_xop", "no_d3now"] }
+iroh = { version = "1.5.0", default-features = false, features = ["tls-ring"] }
+iroh-relay = { version = "1.5.0", default-features = false, features = ["server", "tls-ring"] }
+pdb2 = "0.11.0"
+postcard = { version = "1.2.0", default-features = false, features = ["use-std"] }
+rayon = "1.12.0"
+# Shared ECS resources, typed domain models, local daemon IPC, and UI data index (`crates/rebyte_core`).
+rebyte_core = { path = "crates/rebyte_core" }
+# Operation-log sync over iroh and the in-process relay server (`crates/rebyte_peer`).
+rebyte_peer = { path = "crates/rebyte_peer" }
+# SQLite runtime storage (`rebyte.db`, read-only `ghidra.db`), writer thread, and signed operation log (`crates/rebyte_storage`).
+rebyte_storage = { path = "crates/rebyte_storage" }
+# Native Iced live progress dashboard library linked into `rebyte` behind `ui` feature (`crates/rebyte_ui`).
+rebyte_ui = { path = "crates/rebyte_ui" }
+regex = "1"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = "1"
+serde_json = "1"
+sha2 = "0.11"
+tempfile = "3"
+thiserror = "2"
+tokio = "1.54.1"
+unicorn-engine = { version = "2.1.5", default-features = false, features = ["arch_x86"] }
+walkdir = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# The daemon build id is the SHA-256 of the running executable; a debug `rebyte` is ~850 MB, and
+# unoptimised hashing pushed daemon startup in dev and test builds past the client's wait budget.
+[profile.dev.package.sha2]
+opt-level = 3

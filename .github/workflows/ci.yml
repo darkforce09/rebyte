@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  # Cheap repository gates on every push: formatting, static laws, code map.
+  # Fixtures only; project data never reaches CI.
+  laws:
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_BUILD_JOBS: 6
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt --no-self-update
+      - uses: Swatinem/rust-cache@v2.9.3
+      - run: cargo xtask check fmt
+      - run: cargo xtask check laws
+      - run: cargo xtask check code-map
